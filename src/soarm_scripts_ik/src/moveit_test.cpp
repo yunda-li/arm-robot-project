@@ -71,17 +71,17 @@ namespace ik_tests
         "HOME",
         "PRE-PICK",
         "GRIPPER-OPEN",
-        "PICK1",
+        "PICK",
         "GRIPPER-APPROACH",
         "GRIPPER-CLOSE",
         "PRE-PICK",
         "GRIPPER-OPEN",
-        "PICK2",
+        "PICK",
         "GRIPPER-APPROACH",
         "GRIPPER-CLOSE",
         "PRE-PICK",
         "GRIPPER-OPEN",
-        "PICK3",
+        "PICK",
         "GRIPPER-CLOSE",
         "PRE-PICK",
         "HOME"
@@ -462,7 +462,7 @@ namespace ik_tests
 
           else{
             RCLCPP_ERROR(this->get_logger(), "ERROR IN STEP PARSING");
-            continue;
+            break;
           }
 
         }
