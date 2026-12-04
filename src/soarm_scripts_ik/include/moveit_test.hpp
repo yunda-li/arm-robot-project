@@ -23,7 +23,7 @@ struct ArmTarget{
     std::variant<Pose, std::vector<double>> target;
 };
 
-    const std::unordered_map<std::string, ArmTarget> StepMap_ = 
+inline const std::unordered_map<std::string, ArmTarget> StepMap_ = 
     {
     {"HOME" ,       {TargetType::targetJoints, std::vector<double>{0, 27*DEG_TO_RAD, -49*DEG_TO_RAD, 22*DEG_TO_RAD, 92*DEG_TO_RAD}}},
     {"PICK-HOME",   {TargetType::targetJoints, std::vector<double>{-35*DEG_TO_RAD, 63*DEG_TO_RAD, -73*DEG_TO_RAD, 39*DEG_TO_RAD, 102*DEG_TO_RAD}}},
@@ -34,7 +34,7 @@ struct ArmTarget{
     {"PLACE-HOME",  {TargetType::targetJoints, std::vector<double>{35*DEG_TO_RAD, 63*DEG_TO_RAD, -73*DEG_TO_RAD, 39*DEG_TO_RAD, 102*DEG_TO_RAD}}}
     };
 
-    const std::vector<std::string> StepSequence_ =
+inline const std::vector<std::string> StepSequence_ =
     {
     "HOME",
     "PRE-PICK",
@@ -43,15 +43,15 @@ struct ArmTarget{
     "GRIPPER-APPROACH",
     "GRIPPER-CLOSE",
     "PRE-PICK",
+    "HOME",
+    "BOX",
+    "EIGHT",
+    "PRE-PLACE",
+    "PLACE",
     "GRIPPER-OPEN",
-    "PICK",
-    "GRIPPER-APPROACH",
+    "GRIPPER-BACKOFF",
+    "PRE-PLACE",
     "GRIPPER-CLOSE",
-    "PRE-PICK",
-    "GRIPPER-OPEN",
-    "PICK",
-    "GRIPPER-CLOSE",
-    "PRE-PICK",
     "HOME"
     };
 

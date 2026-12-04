@@ -47,45 +47,45 @@ namespace ik_tests
       std::shared_ptr<MoveGroupInterface> gripper_move_group_;
       moveit::planning_interface::PlanningSceneInterface planning_scene_interface_;
 
-      enum class TargetType {targetPose, targetJoints};
+      // enum class TargetType {targetPose, targetJoints};
 
-      //Add pause_s eventually
-      struct ArmTarget{
-        TargetType type;
-        std::variant<Pose, std::vector<double>> target;
-      };
+      // //Add pause_s eventually
+      // struct ArmTarget{
+      //   TargetType type;
+      //   std::variant<Pose, std::vector<double>> target;
+      // };
       
-      const std::unordered_map<std::string, ArmTarget> StepMap_ = 
-      {
-        {"HOME" ,       {TargetType::targetJoints, std::vector<double>{0, 27*DEG_TO_RAD, -49*DEG_TO_RAD, 22*DEG_TO_RAD, 92*DEG_TO_RAD}}},
-        {"PICK-HOME",   {TargetType::targetJoints, std::vector<double>{-35*DEG_TO_RAD, 63*DEG_TO_RAD, -73*DEG_TO_RAD, 39*DEG_TO_RAD, 102*DEG_TO_RAD}}},
-        {"PRE-PICK",    {TargetType::targetJoints, std::vector<double>{-70*DEG_TO_RAD, 63*DEG_TO_RAD, -73*DEG_TO_RAD, 39*DEG_TO_RAD, 102*DEG_TO_RAD}}},
-        {"PICK",        {TargetType::targetPose, createArmPose(.209, .235, .060, -.272, -.583, .742, .188)}},
-        {"PRE-PLACE",   {TargetType::targetJoints, std::vector<double>{70*DEG_TO_RAD, 63*DEG_TO_RAD, -73*DEG_TO_RAD, 39*DEG_TO_RAD, 102*DEG_TO_RAD}}},
-        {"PLACE",       {TargetType::targetPose, createArmPose(.215, -.224, .060, -.688, -.189, .207, .669)}},
-        {"PLACE-HOME",  {TargetType::targetJoints, std::vector<double>{35*DEG_TO_RAD, 63*DEG_TO_RAD, -73*DEG_TO_RAD, 39*DEG_TO_RAD, 102*DEG_TO_RAD}}}
-      };
+      // const std::unordered_map<std::string, ArmTarget> StepMap_ = 
+      // {
+      //   {"HOME" ,       {TargetType::targetJoints, std::vector<double>{0, 27*DEG_TO_RAD, -49*DEG_TO_RAD, 22*DEG_TO_RAD, 92*DEG_TO_RAD}}},
+      //   {"PICK-HOME",   {TargetType::targetJoints, std::vector<double>{-35*DEG_TO_RAD, 63*DEG_TO_RAD, -73*DEG_TO_RAD, 39*DEG_TO_RAD, 102*DEG_TO_RAD}}},
+      //   {"PRE-PICK",    {TargetType::targetJoints, std::vector<double>{-70*DEG_TO_RAD, 63*DEG_TO_RAD, -73*DEG_TO_RAD, 39*DEG_TO_RAD, 102*DEG_TO_RAD}}},
+      //   {"PICK",        {TargetType::targetPose, createArmPose(.209, .235, .060, -.272, -.583, .742, .188)}},
+      //   {"PRE-PLACE",   {TargetType::targetJoints, std::vector<double>{70*DEG_TO_RAD, 63*DEG_TO_RAD, -73*DEG_TO_RAD, 39*DEG_TO_RAD, 102*DEG_TO_RAD}}},
+      //   {"PLACE",       {TargetType::targetPose, createArmPose(.215, -.224, .060, -.688, -.189, .207, .669)}},
+      //   {"PLACE-HOME",  {TargetType::targetJoints, std::vector<double>{35*DEG_TO_RAD, 63*DEG_TO_RAD, -73*DEG_TO_RAD, 39*DEG_TO_RAD, 102*DEG_TO_RAD}}}
+      // };
 
-      const std::vector<std::string> StepSequence_ =
-      {
-        "HOME",
-        "PRE-PICK",
-        "GRIPPER-OPEN",
-        "PICK",
-        "GRIPPER-APPROACH",
-        "GRIPPER-CLOSE",
-        "PRE-PICK",
-        "GRIPPER-OPEN",
-        "PICK",
-        "GRIPPER-APPROACH",
-        "GRIPPER-CLOSE",
-        "PRE-PICK",
-        "GRIPPER-OPEN",
-        "PICK",
-        "GRIPPER-CLOSE",
-        "PRE-PICK",
-        "HOME"
-      };
+      // const std::vector<std::string> StepSequence_ =
+      // {
+        // "HOME",
+        // "PRE-PICK",
+        // "GRIPPER-OPEN",
+        // "PICK",
+        // "GRIPPER-APPROACH",
+        // "GRIPPER-CLOSE",
+        // "PRE-PICK",
+        // "HOME",
+        // "BOX",
+        // "EIGHT",
+        // "PRE-PLACE",
+        // "PLACE",
+        // "GRIPPER-OPEN",
+        // "GRIPPER-BACKOFF",
+        // "PRE-PLACE",
+        // "GRIPPER-CLOSE",
+        // "HOME"
+      // };
 
       static Pose createArmPose(double x, double y, double z, double qx, double qy, double qz, double qw){
         Pose msg;
