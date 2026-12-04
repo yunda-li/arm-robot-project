@@ -226,6 +226,7 @@ namespace ik_tests
 
       }
 
+      // Add .hpp logic
       void fixWristRoll(){
         getRealState();
 
@@ -304,6 +305,7 @@ namespace ik_tests
 
       }
 
+      //Change to .hpp logic
       void eightDemo(){
         getRealState();
 
